@@ -1,0 +1,12 @@
+{
+  "name": "blog-web",
+  "version": "1.0.0",
+  "description": "Blogly - Stories, ideas and colour worth sharing",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve -l 3000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

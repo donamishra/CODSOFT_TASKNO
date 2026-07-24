@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogly — Stories, ideas and colour worth sharing</title>
+  <meta name="description" content="A vibrant place to write, think and share what matters to you. Find trending stories, editor's picks, and articles from our top writers.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+  <!-- SEARCH MODAL -->
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog">
+    <div class="search-modal-backdrop" id="search-backdrop"></div>
+    <div class="search-modal-content">
+      <div class="search-modal-header">
+        <h2>Search Articles</h2>
+        <button id="close-search-btn" class="close-search-btn" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="search-input-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-input-icon"></i>
+        <input type="text" id="search-input" placeholder="Type to search articles..." autocomplete="off">
+      </div>
+      <div id="search-results" class="search-results-list">
+        <!-- Results will be dynamically populated here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="logo-link" id="site-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-text">Blogly</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-item active">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="nav-item dropdown-toggle" aria-haspopup="true" aria-expanded="false">Articles <i class="fa-solid fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="#">Latest Stories</a></li>
+              <li><a href="#">Editor's Choice</a></li>
+              <li><a href="#">Popular Posts</a></li>
+              <li><a href="#">Trending Now</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#" class="nav-item dropdown-toggle" aria-haspopup="true" aria-expanded="false">Categories <i class="fa-solid fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="#">Writing</a></li>
+              <li><a href="#">Design</a></li>
+              <li><a href="#">Tech</a></li>
+              <li><a href="#">Travel</a></li>
+              <li><a href="#">Lifestyle</a></li>
+              <li><a href="#">Life</a></li>
+            </ul>
+          </li>
+          <li><a href="#" class="nav-item">About</a></li>
+          <li><a href="#" class="nav-item">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button id="search-btn" class="action-btn" aria-label="Search articles">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button id="theme-toggle" class="action-btn" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="subscribe-header-btn" class="subscribe-btn-header">Subscribe</button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" class="mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Panel -->
+    <div id="mobile-nav-panel" class="mobile-nav-panel" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#" class="mobile-nav-item active">Home</a></li>
+          <li class="mobile-dropdown">
+            <button class="mobile-nav-item mobile-dropdown-toggle">Articles <i class="fa-solid fa-chevron-down"></i></button>
+            <ul class="mobile-dropdown-menu">
+              <li><a href="#">Latest Stories</a></li>
+              <li><a href="#">Editor's Choice</a></li>
+              <li><a href="#">Popular Posts</a></li>
+              <li><a href="#">Trending Now</a></li>
+            </ul>
+          </li>
+          <li class="mobile-dropdown">
+            <button class="mobile-nav-item mobile-dropdown-toggle">Categories <i class="fa-solid fa-chevron-down"></i></button>
+            <ul class="mobile-dropdown-menu">
+              <li><a href="#">Writing</a></li>
+              <li><a href="#">Design</a></li>
+              <li><a href="#">Tech</a></li>
+              <li><a href="#">Travel</a></li>
+              <li><a href="#">Lifestyle</a></li>
+              <li><a href="#">Life</a></li>
+            </ul>
+          </li>
+          <li><a href="#" class="mobile-nav-item">About</a></li>
+          <li><a href="#" class="mobile-nav-item">Contact</a></li>
+        </ul>
+        <div class="mobile-nav-footer">
+          <button id="mobile-subscribe-btn" class="subscribe-btn-header w-100">Subscribe</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (WHITE CARD CONTAINER) -->
+  <main class="main-content-card">
+    
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-text-content">
+        <div class="welcome-badge">
+          <span class="emoji">👋</span> Welcome to Blogly
+        </div>
+        <h1 class="hero-title">
+          Stories, ideas and <span class="highlight-text">colour</span> worth sharing
+        </h1>
+        <p class="hero-subtitle">
+          A vibrant place to write, think and share what matters to you.
+        </p>
+        <div class="hero-actions">
+          <a href="#latest-articles" class="btn-primary">Start reading <i class="fa-solid fa-arrow-right"></i></a>
+          <button id="explore-cats-btn" class="btn-secondary">
+            Explore categories 
+            <svg class="grid-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-illustration">
+        <!-- SVG illustration representing the workspace screen graphic -->
+        <svg class="illustration-svg" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background circle elements -->
+          <circle cx="380" cy="200" r="140" fill="#EEF2FF" class="svg-bg-circle"/>
+          <circle cx="340" cy="120" r="10" fill="#FECACA" class="svg-floating-circle-sm"/>
+          <circle cx="160" cy="80" r="40" fill="#FFFBEB" class="svg-floating-circle-lg"/>
+          
+          <!-- Sparkles -->
+          <path d="M460 100L463 103L466 100L463 97Z" fill="#FCD34D" stroke="#FCD34D" stroke-width="1.5"/>
+          <path d="M295 125L297 127L299 125L297 123Z" fill="#FCD34D" stroke="#FCD34D" stroke-width="1"/>
+          
+          <!-- Character illustration -->
+          <!-- Hair (back) -->
+          <circle cx="380" cy="180" r="40" fill="#0B0F19"/>
+          <circle cx="400" cy="150" r="22" fill="#0B0F19"/>
+          
+          <!-- Body / Clothes -->
+          <path d="M320 330C320 280 350 240 380 240C410 240 440 280 440 330H320Z" fill="#818CF8"/>
+          
+          <!-- Neck -->
+          <rect x="372" y="225" width="16" height="20" rx="4" fill="#FDBA74"/>
+          
+          <!-- Face -->
+          <circle cx="380" cy="200" r="32" fill="#FDBA74"/>
+          
+          <!-- Hair (front / bangs) -->
+          <path d="M348 190C360 170 385 170 385 170C385 170 410 180 412 200C412 200 400 185 385 185C370 185 348 190 348 190Z" fill="#0B0F19"/>
+          <path d="M400 175C412 185 412 205 412 205L414 190C414 190 410 180 400 175Z" fill="#0B0F19"/>
+          
+          <!-- Face details -->
+          <!-- Eyes -->
+          <ellipse cx="370" cy="198" rx="2" ry="3" fill="#0B0F19"/>
+          <ellipse cx="390" cy="198" rx="2" ry="3" fill="#0B0F19"/>
+          <!-- Smile -->
+          <path d="M376 210C376 210 380 214 384 210" stroke="#0B0F19" stroke-width="2" stroke-linecap="round"/>
+          <!-- Cheeks -->
+          <circle cx="364" cy="204" r="3" fill="#F87171" opacity="0.5"/>
+          <circle cx="396" cy="204" r="3" fill="#F87171" opacity="0.5"/>
+          
+          <!-- Laptop -->
+          <rect x="290" y="270" width="130" height="85" rx="8" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="3"/>
+          <rect x="300" y="280" width="110" height="65" rx="4" fill="#F8FAFC"/>
+          <!-- Glowing screen dot -->
+          <circle cx="355" cy="312" r="6" fill="#CBD5E1"/>
+          <!-- Keyboard base (open laptop bottom) -->
+          <path d="M260 355C260 355 270 370 290 370H420C440 370 450 355 450 355C450 355 440 360 420 360H290C270 360 260 355 260 355Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+          
+          <!-- Hands typing -->
+          <rect x="390" y="340" width="22" height="12" rx="6" fill="#FDBA74"/>
+          <rect x="382" y="343" width="18" height="10" rx="5" fill="#FDBA74"/>
+          
+          <!-- Green plant in pot -->
+          <rect x="262" y="325" width="20" height="25" rx="2" fill="#F97316"/>
+          <path d="M255 325H289" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+          <!-- Leaves -->
+          <path d="M272 325C272 300 262 290 262 290C262 290 278 298 272 325Z" fill="#34D399"/>
+          <path d="M272 325C272 305 282 295 282 295C282 295 268 302 272 325Z" fill="#10B981"/>
+          <path d="M272 325C265 315 250 310 250 310C250 310 265 318 272 325Z" fill="#34D399"/>
+          <path d="M272 325C279 315 294 310 294 310C294 310 279 318 272 325Z" fill="#059669"/>
+          
+          <!-- Purple coffee cup with steam -->
+          <rect x="445" y="328" width="22" height="28" rx="6" fill="#818CF8"/>
+          <!-- Handle -->
+          <path d="M467 334C473 334 473 350 467 350" stroke="#818CF8" stroke-width="4" stroke-linecap="round"/>
+          <!-- Steam -->
+          <path d="M451 320C451 320 453 315 451 310" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round"/>
+          <path d="M457 322C457 322 459 317 457 312" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round"/>
+          
+          <!-- Floating elements -->
+          <!-- Heart message bubble -->
+          <rect x="315" y="115" width="40" height="30" rx="8" fill="#FFFFFF" filter="drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.05))"/>
+          <path d="M335 145L335 152L341 145" fill="#FFFFFF"/>
+          <path d="M335 125C333 123 330 123 328 125C326 127 326 130 328 132L335 138L342 132C344 130 344 127 342 125C340 123 337 123 335 125Z" fill="#F87171"/>
+          
+          <!-- Text message bubble -->
+          <rect x="420" y="170" width="45" height="30" rx="8" fill="#FFFFFF" filter="drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.05))"/>
+          <path d="M430 200L430 207L436 200" fill="#FFFFFF"/>
+          <rect x="428" y="179" width="28" height="4" rx="2" fill="#E2E8F0"/>
+          <rect x="428" y="187" width="20" height="4" rx="2" fill="#E2E8F0"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- TRENDING NOW SECTION -->
+    <section class="trending-section">
+      <div class="section-header">
+        <h2 class="section-title"><span class="accent-line">|</span> Trending now</h2>
+        <a href="#latest-articles" class="section-view-all">View all articles <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      
+      <div class="trending-slider-container">
+        <div class="trending-slider" id="trending-slider">
+          
+          <!-- Card 1 -->
+          <article class="trending-card" data-category="writing">
+            <div class="card-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=600&q=80" alt="Notebook on wooden table" loading="lazy">
+              <span class="card-badge bg-writing">Writing</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">The Power of a Morning Routine</a></h3>
+              <p class="card-meta">5 min read</p>
+            </div>
+          </article>
+          
+          <!-- Card 2 -->
+          <article class="trending-card" data-category="design">
+            <div class="card-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Paint palettes and brushes" loading="lazy">
+              <span class="card-badge bg-design">Design</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">Colours That Inspire: A Designer's Guide</a></h3>
+              <p class="card-meta">6 min read</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="trending-card" data-category="tech">
+            <div class="card-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Laptop on desk" loading="lazy">
+              <span class="card-badge bg-tech">Tech</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">Top 10 Productivity Tools for Creators</a></h3>
+              <p class="card-meta">7 min read</p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="trending-card" data-category="travel">
+            <div class="card-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Beautiful landscape lake and mountains" loading="lazy">
+              <span class="card-badge bg-travel">Travel</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">Hidden Places You Must Visit Once</a></h3>
+              <p class="card-meta">8 min read</p>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="trending-card" data-category="lifestyle">
+            <div class="card-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="Book and cozy room" loading="lazy">
+              <span class="card-badge bg-lifestyle">Lifestyle</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">Slow Living in a Fast World</a></h3>
+              <p class="card-meta">4 min read</p>
+            </div>
+          </article>
+
+        </div>
+        
+        <!-- Slider Navigation Button (Right only shown in desktop, drag/scroll in mobile) -->
+        <button id="slider-next-btn" class="slider-nav-btn next" aria-label="Next slide">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- EDITOR'S PICK SECTION -->
+    <section class="editors-pick-section">
+      <div class="editors-pick-card">
+        <div class="editors-pick-graphics">
+          <!-- Stylized illustration of notepad, plant, coffee mug -->
+          <svg class="editors-pick-svg" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" rx="16" fill="#EEF2FF"/>
+            <!-- Grid dots -->
+            <circle cx="50" cy="50" r="2" fill="#C7D2FE"/>
+            <circle cx="70" cy="50" r="2" fill="#C7D2FE"/>
+            <circle cx="90" cy="50" r="2" fill="#C7D2FE"/>
+            <circle cx="50" cy="70" r="2" fill="#C7D2FE"/>
+            <circle cx="70" cy="70" r="2" fill="#C7D2FE"/>
+            <circle cx="90" cy="70" r="2" fill="#C7D2FE"/>
+            <circle cx="50" cy="90" r="2" fill="#C7D2FE"/>
+            <circle cx="70" cy="90" r="2" fill="#C7D2FE"/>
+            <circle cx="90" cy="90" r="2" fill="#C7D2FE"/>
+
+            <!-- Coffee Cup -->
+            <rect x="290" y="80" width="60" height="70" rx="16" fill="#818CF8"/>
+            <path d="M350 95C365 95 365 135 350 135" stroke="#818CF8" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="320" cy="80" rx="30" ry="8" fill="#4F46E5"/>
+            <!-- Coffee shadow -->
+            <ellipse cx="320" cy="80" rx="25" ry="5" fill="#312E81"/>
+
+            <!-- Plant -->
+            <rect x="50" y="140" width="35" height="40" rx="4" fill="#E2E8F0"/>
+            <path d="M45 140H90" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+            <!-- Leaves -->
+            <path d="M68 140C68 100 50 80 50 80C50 80 80 90 68 140Z" fill="#34D399"/>
+            <path d="M68 140C68 108 85 92 85 92C85 92 65 105 68 140Z" fill="#10B981"/>
+            
+            <!-- Table top -->
+            <path d="M20 200H380" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+            <path d="M30 200L45 280" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+            <path d="M370 200L355 280" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Notebook / Journal -->
+            <rect x="105" y="100" width="170" height="110" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="4" transform="rotate(-6 190 155)"/>
+            <!-- Pages lines -->
+            <line x1="125" y1="120" x2="255" y2="108" stroke="#E2E8F0" stroke-width="3" transform="rotate(-6 190 155)"/>
+            <line x1="125" y1="135" x2="255" y2="123" stroke="#E2E8F0" stroke-width="3" transform="rotate(-6 190 155)"/>
+            <line x1="125" y1="150" x2="255" y2="138" stroke="#E2E8F0" stroke-width="3" transform="rotate(-6 190 155)"/>
+            <line x1="125" y1="165" x2="255" y2="153" stroke="#E2E8F0" stroke-width="3" transform="rotate(-6 190 155)"/>
+            <line x1="125" y1="180" x2="255" y2="168" stroke="#E2E8F0" stroke-width="3" transform="rotate(-6 190 155)"/>
+            
+            <!-- Spiral binding -->
+            <circle cx="106" cy="115" r="4" fill="#64748B"/>
+            <circle cx="109" cy="130" r="4" fill="#64748B"/>
+            <circle cx="112" cy="145" r="4" fill="#64748B"/>
+            <circle cx="115" cy="160" r="4" fill="#64748B"/>
+            <circle cx="118" cy="175" r="4" fill="#64748B"/>
+            <circle cx="121" cy="190" r="4" fill="#64748B"/>
+            
+            <!-- Pen -->
+            <line x1="180" y1="140" x2="240" y2="185" stroke="#0B0F19" stroke-width="5" stroke-linecap="round"/>
+            <line x1="180" y1="140" x2="183" y2="142" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="editors-pick-content">
+          <div class="editors-badge">
+            <i class="fa-solid fa-bolt"></i> Editor's Pick
+          </div>
+          <h2 class="editors-title">
+            <a href="#">Why slow blogging is making a comeback</a>
+          </h2>
+          <p class="editors-excerpt">
+            A look at why more writers are choosing depth over speed.
+          </p>
+          <div class="editors-meta">
+            <div class="author-avatar-initials purple">AK</div>
+            <span class="author-name">Aditi Kumar</span>
+            <span class="meta-dot">•</span>
+            <span class="read-time">5 min read</span>
+          </div>
+          <a href="#" class="read-more-link">Read more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST ARTICLES SECTION -->
+    <section class="latest-articles-section" id="latest-articles">
+      <div class="section-header">
+        <h2 class="section-title">Latest articles</h2>
+        <a href="#" class="section-view-all">View all articles <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="articles-grid" id="articles-grid">
+        
+        <!-- Card 1 -->
+        <article class="article-card" data-category="design">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80" alt="Green modern armchair" loading="lazy">
+          </div>
+          <div class="article-card-content">
+            <span class="card-badge bg-design">Design</span>
+            <h3 class="article-title"><a href="#">Designing calmer interfaces</a></h3>
+            <div class="article-card-footer">
+              <div class="author-info">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Rhea Nair" class="author-img">
+                <span class="author-name">Rhea Nair</span>
+              </div>
+              <span class="read-time">4 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="article-card" data-category="writing">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80" alt="Writing in diary" loading="lazy">
+          </div>
+          <div class="article-card-content">
+            <span class="card-badge bg-writing">Writing</span>
+            <h3 class="article-title"><a href="#">Finding your voice online</a></h3>
+            <div class="article-card-footer">
+              <div class="author-info">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Kabir Shah" class="author-img">
+                <span class="author-name">Kabir Shah</span>
+              </div>
+              <span class="read-time">6 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="article-card" data-category="travel">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Mountain landscape" loading="lazy">
+          </div>
+          <div class="article-card-content">
+            <span class="card-badge bg-travel">Travel</span>
+            <h3 class="article-title"><a href="#">Hidden places you must visit once</a></h3>
+            <div class="article-card-footer">
+              <div class="author-info">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&q=80" alt="Meera Iyer" class="author-img">
+                <span class="author-name">Meera Iyer</span>
+              </div>
+              <span class="read-time">7 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="article-card" data-category="life">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Healthy salad bowl" loading="lazy">
+          </div>
+          <div class="article-card-content">
+            <span class="card-badge bg-life">Life</span>
+            <h3 class="article-title"><a href="#">Slowing down on purpose</a></h3>
+            <div class="article-card-footer">
+              <div class="author-info">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&q=80" alt="Meera Iyer" class="author-img">
+                <span class="author-name">Meera Iyer</span>
+              </div>
+              <span class="read-time">7 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="article-card" data-category="tech">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Tech setup" loading="lazy">
+          </div>
+          <div class="article-card-content">
+            <span class="card-badge bg-tech">Tech</span>
+            <h3 class="article-title"><a href="#">10 productivity tools for creators</a></h3>
+            <div class="article-card-footer">
+              <div class="author-info">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="Arjun Dev" class="author-img">
+                <span class="author-name">Arjun Dev</span>
+              </div>
+              <span class="read-time">5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="article-card" data-category="lifestyle">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Coffee cup" loading="lazy">
+          </div>
+          <div class="article-card-content">
+            <span class="card-badge bg-lifestyle">Lifestyle</span>
+            <h3 class="article-title"><a href="#">A slow morning can change your day</a></h3>
+            <div class="article-card-footer">
+              <div class="author-info">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Diya Verma" class="author-img">
+                <span class="author-name">Diya Verma</span>
+              </div>
+              <span class="read-time">4 min read</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- PAGINATION CAROUSEL CONTROLS -->
+      <div class="pagination-container">
+        <button id="prev-page-btn" class="pagination-arrow-btn" aria-label="Previous page" disabled>
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="pagination-dots" id="pagination-dots">
+          <span class="dot active" data-page="1"></span>
+          <span class="dot" data-page="2"></span>
+        </div>
+        <button id="next-page-btn" class="pagination-arrow-btn" aria-label="Next page">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM SECTIONS (DARK NAVY BACKGROUND) -->
+  <div class="bottom-sections-wrapper">
+    
+    <!-- MEET OUR WRITERS -->
+    <section class="writers-section">
+      <div class="writers-header">
+        <h2 class="writers-title">Meet our writers</h2>
+        <p class="writers-subtitle">The amazing people behind the stories you love.</p>
+      </div>
+      
+      <div class="writers-grid">
+        <!-- Writer 1 -->
+        <div class="writer-card">
+          <div class="writer-avatar purple">AK</div>
+          <h3 class="writer-name">Aditi Kumar</h3>
+          <p class="writer-posts">12 posts</p>
+          <div class="writer-socials">
+            <a href="#" aria-label="Twitter/X profile"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Email Address"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Writer 2 -->
+        <div class="writer-card">
+          <div class="writer-avatar green">RN</div>
+          <h3 class="writer-name">Rhea Nair</h3>
+          <p class="writer-posts">9 posts</p>
+          <div class="writer-socials">
+            <a href="#" aria-label="Twitter/X profile"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Email Address"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Writer 3 -->
+        <div class="writer-card">
+          <div class="writer-avatar red">KS</div>
+          <h3 class="writer-name">Kabir Shah</h3>
+          <p class="writer-posts">7 posts</p>
+          <div class="writer-socials">
+            <a href="#" aria-label="Twitter/X profile"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Email Address"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Writer 4 -->
+        <div class="writer-card">
+          <div class="writer-avatar magenta">MI</div>
+          <h3 class="writer-name">Meera Iyer</h3>
+          <p class="writer-posts">15 posts</p>
+          <div class="writer-socials">
+            <a href="#" aria-label="Twitter/X profile"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Email Address"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SIGNUP CARD -->
+    <section class="newsletter-section">
+      <div class="newsletter-card">
+        <div class="newsletter-badge-icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <div class="plane-decoration">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" />
+            </svg>
+          </div>
+        </div>
+        
+        <div class="newsletter-text">
+          <h2 class="newsletter-title">Never miss a new post</h2>
+          <p class="newsletter-subtitle">Get the best articles delivered straight to your inbox.</p>
+        </div>
+        
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <div class="input-container">
+            <input type="email" id="newsletter-email" placeholder="you@email.com" required aria-label="Email address for newsletter">
+            <span class="validation-error-msg" id="email-error">Please enter a valid email address.</span>
+          </div>
+          <button type="submit" id="newsletter-submit-btn" class="btn-join">
+            <span class="btn-text">Join</span>
+            <span class="spinner-icon hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+          </button>
+        </form>
+
+        <div id="newsletter-success" class="newsletter-success-msg hidden">
+          <i class="fa-solid fa-circle-check"></i> Thanks for subscribing! Check your inbox soon.
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-info-col">
+          <a href="#" class="logo-link footer-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <span class="logo-text">Blogly</span>
+          </a>
+          <p class="footer-desc">Stories, ideas and colour worth sharing, every week.</p>
+          <div class="footer-social-icons">
+            <a href="#" aria-label="Twitter/X profile"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram profile"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="RSS Feed"><i class="fa-solid fa-rss"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-links-col">
+          <h4 class="footer-col-title">Explore</h4>
+          <ul class="footer-links-list">
+            <li><a href="#">Home <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+            <li><a href="#">Articles <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+            <li><a href="#">Categories <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+            <li><a href="#">Authors <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-links-col">
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-links-list">
+            <li><a href="#">About <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+            <li><a href="#">Contact <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+            <li><a href="#">Privacy Policy <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+            <li><a href="#">Terms of Service <i class="fa-solid fa-chevron-right footer-arrow"></i></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-links-col">
+          <h4 class="footer-col-title">Follow</h4>
+          <ul class="footer-links-list follow-list">
+            <li><a href="#"><i class="fa-brands fa-twitter social-brand-icon"></i> Twitter</a></li>
+            <li><a href="#"><i class="fa-brands fa-instagram social-brand-icon"></i> Instagram</a></li>
+            <li><a href="#"><i class="fa-solid fa-rss social-brand-icon"></i> RSS Feed</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2024 Blogly. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <span class="separator">|</span>
+          <a href="#">Terms of Service</a>
+          <span class="separator">|</span>
+          <a href="#">Cookies</a>
+        </div>
+        <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
